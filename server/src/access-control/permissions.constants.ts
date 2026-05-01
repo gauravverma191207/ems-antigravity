@@ -1,0 +1,161 @@
+export interface PermissionDefinition {
+    key: string;
+    label: string;
+    description: string;
+    group: string;
+}
+
+export const PERMISSIONS = {
+    DASHBOARD_VIEW: 'dashboard.view',
+    CHAT_VIEW: 'chat.view',
+    CHAT_CREATE: 'chat.create',
+    CHAT_SEND: 'chat.message.send',
+    CHAT_CALL: 'chat.call',
+    CHAT_DELETE: 'chat.delete',
+    CALENDAR_VIEW: 'calendar.view',
+    MEETINGS_VIEW: 'meetings.view',
+    MEETINGS_CREATE: 'meetings.create',
+    MEETINGS_UPDATE: 'meetings.update',
+    MEETINGS_DELETE: 'meetings.delete',
+    MEETINGS_RSVP: 'meetings.rsvp',
+    TASKS_VIEW: 'tasks.view',
+    TASKS_CREATE: 'tasks.create',
+    TASKS_UPDATE: 'tasks.update',
+    TASKS_ASSIGN: 'tasks.assign',
+    TASKS_COMMENT: 'tasks.comment',
+    TASKS_PIN: 'tasks.pin',
+    TASKS_DELETE: 'tasks.delete',
+    CALL_LOGS_VIEW: 'call_logs.view',
+    HRMS_VIEW: 'hrms.view',
+    USERS_VIEW: 'users.view',
+    USERS_CREATE: 'users.create',
+    USERS_UPDATE: 'users.update',
+    USERS_ASSIGN_MANAGER: 'users.assign_manager',
+    LEAVES_VIEW: 'leaves.view',
+    LEAVES_CREATE: 'leaves.create',
+    LEAVES_APPROVE: 'leaves.approve',
+    LEAVES_MANAGE: 'leaves.manage',
+    ATTENDANCE_VIEW: 'attendance.view',
+    ATTENDANCE_CHECK: 'attendance.check',
+    PROJECTS_VIEW: 'projects.view',
+    PROJECTS_CREATE: 'projects.create',
+    PROJECTS_UPDATE: 'projects.update',
+    NOTIFICATIONS_VIEW: 'notifications.view',
+    UPLOADS_CREATE: 'uploads.create',
+    SETTINGS_VIEW: 'settings.view',
+    SETTINGS_MANAGE: 'settings.manage',
+    ADMIN_VIEW: 'admin.view',
+    ACCESS_MANAGE: 'access.manage',
+} as const;
+
+export type PermissionKey = typeof PERMISSIONS[keyof typeof PERMISSIONS];
+
+export const PERMISSION_DEFINITIONS: PermissionDefinition[] = [
+    { key: PERMISSIONS.DASHBOARD_VIEW, label: 'View dashboard', description: 'Open the main dashboard.', group: 'Navigation' },
+    { key: PERMISSIONS.CHAT_VIEW, label: 'View chat', description: 'Open conversations and chat screens.', group: 'Chat' },
+    { key: PERMISSIONS.CHAT_CREATE, label: 'Create conversations', description: 'Start direct or group conversations.', group: 'Chat' },
+    { key: PERMISSIONS.CHAT_SEND, label: 'Send messages', description: 'Send chat messages and attachments.', group: 'Chat' },
+    { key: PERMISSIONS.CHAT_CALL, label: 'Start calls', description: 'Start or accept audio/video calls.', group: 'Chat' },
+    { key: PERMISSIONS.CHAT_DELETE, label: 'Delete conversations', description: 'Delete conversations.', group: 'Chat' },
+    { key: PERMISSIONS.CALENDAR_VIEW, label: 'View calendar menu', description: 'Show the calendar section in navigation.', group: 'Calendar' },
+    { key: PERMISSIONS.MEETINGS_VIEW, label: 'View meetings', description: 'Read meeting details.', group: 'Calendar' },
+    { key: PERMISSIONS.MEETINGS_CREATE, label: 'Create meetings', description: 'Schedule meetings.', group: 'Calendar' },
+    { key: PERMISSIONS.MEETINGS_UPDATE, label: 'Edit meetings', description: 'Update meeting details.', group: 'Calendar' },
+    { key: PERMISSIONS.MEETINGS_DELETE, label: 'Delete meetings', description: 'Cancel meetings.', group: 'Calendar' },
+    { key: PERMISSIONS.MEETINGS_RSVP, label: 'RSVP meetings', description: 'Accept or decline meeting invites.', group: 'Calendar' },
+    { key: PERMISSIONS.TASKS_VIEW, label: 'View tasks', description: 'Open task boards and task details.', group: 'Tasks' },
+    { key: PERMISSIONS.TASKS_CREATE, label: 'Create tasks', description: 'Create new tasks.', group: 'Tasks' },
+    { key: PERMISSIONS.TASKS_UPDATE, label: 'Edit tasks', description: 'Update task fields.', group: 'Tasks' },
+    { key: PERMISSIONS.TASKS_ASSIGN, label: 'Assign tasks', description: 'Change task assignees.', group: 'Tasks' },
+    { key: PERMISSIONS.TASKS_COMMENT, label: 'Comment on tasks', description: 'Add task comments.', group: 'Tasks' },
+    { key: PERMISSIONS.TASKS_PIN, label: 'Pin tasks', description: 'Pin or unpin tasks.', group: 'Tasks' },
+    { key: PERMISSIONS.TASKS_DELETE, label: 'Delete tasks', description: 'Delete tasks.', group: 'Tasks' },
+    { key: PERMISSIONS.CALL_LOGS_VIEW, label: 'View call logs', description: 'Open call history.', group: 'Calls' },
+    { key: PERMISSIONS.HRMS_VIEW, label: 'View HRMS menu', description: 'Show the HRMS section in navigation.', group: 'HRMS' },
+    { key: PERMISSIONS.USERS_VIEW, label: 'View employees', description: 'Read employee directory and profiles.', group: 'Users' },
+    { key: PERMISSIONS.USERS_CREATE, label: 'Create employees', description: 'Create employee accounts.', group: 'Users' },
+    { key: PERMISSIONS.USERS_UPDATE, label: 'Edit employees', description: 'Update employee details.', group: 'Users' },
+    { key: PERMISSIONS.USERS_ASSIGN_MANAGER, label: 'Assign managers', description: 'Change reporting managers.', group: 'Users' },
+    { key: PERMISSIONS.LEAVES_VIEW, label: 'View leaves', description: 'Read own leave data.', group: 'Leaves' },
+    { key: PERMISSIONS.LEAVES_CREATE, label: 'Request leaves', description: 'Submit leave requests.', group: 'Leaves' },
+    { key: PERMISSIONS.LEAVES_APPROVE, label: 'Approve leaves', description: 'Approve or reject leave requests.', group: 'Leaves' },
+    { key: PERMISSIONS.LEAVES_MANAGE, label: 'Manage leaves', description: 'View and manage all leave requests.', group: 'Leaves' },
+    { key: PERMISSIONS.ATTENDANCE_VIEW, label: 'View attendance', description: 'Read attendance status.', group: 'Attendance' },
+    { key: PERMISSIONS.ATTENDANCE_CHECK, label: 'Check in/out', description: 'Use attendance check-in and check-out.', group: 'Attendance' },
+    { key: PERMISSIONS.PROJECTS_VIEW, label: 'View projects', description: 'Read project lists.', group: 'Projects' },
+    { key: PERMISSIONS.PROJECTS_CREATE, label: 'Create projects', description: 'Create projects.', group: 'Projects' },
+    { key: PERMISSIONS.PROJECTS_UPDATE, label: 'Edit projects', description: 'Update projects.', group: 'Projects' },
+    { key: PERMISSIONS.NOTIFICATIONS_VIEW, label: 'View notifications', description: 'Read and manage own notifications.', group: 'Notifications' },
+    { key: PERMISSIONS.UPLOADS_CREATE, label: 'Upload files', description: 'Upload attachments and rich text media.', group: 'Files' },
+    { key: PERMISSIONS.SETTINGS_VIEW, label: 'View settings', description: 'Open settings.', group: 'Settings' },
+    { key: PERMISSIONS.SETTINGS_MANAGE, label: 'Manage settings', description: 'Change system settings.', group: 'Settings' },
+    { key: PERMISSIONS.ADMIN_VIEW, label: 'View admin console', description: 'Open the admin console.', group: 'Administration' },
+    { key: PERMISSIONS.ACCESS_MANAGE, label: 'Manage access control', description: 'Create profiles and assign permissions.', group: 'Administration' },
+];
+
+export const ALL_PERMISSION_KEYS = PERMISSION_DEFINITIONS.map((permission) => permission.key);
+
+const employeePermissions = [
+    PERMISSIONS.DASHBOARD_VIEW,
+    PERMISSIONS.CHAT_VIEW,
+    PERMISSIONS.CHAT_CREATE,
+    PERMISSIONS.CHAT_SEND,
+    PERMISSIONS.CHAT_CALL,
+    PERMISSIONS.CALENDAR_VIEW,
+    PERMISSIONS.MEETINGS_VIEW,
+    PERMISSIONS.MEETINGS_CREATE,
+    PERMISSIONS.MEETINGS_RSVP,
+    PERMISSIONS.TASKS_VIEW,
+    PERMISSIONS.TASKS_CREATE,
+    PERMISSIONS.TASKS_UPDATE,
+    PERMISSIONS.TASKS_COMMENT,
+    PERMISSIONS.CALL_LOGS_VIEW,
+    PERMISSIONS.HRMS_VIEW,
+    PERMISSIONS.USERS_VIEW,
+    PERMISSIONS.LEAVES_VIEW,
+    PERMISSIONS.LEAVES_CREATE,
+    PERMISSIONS.ATTENDANCE_VIEW,
+    PERMISSIONS.ATTENDANCE_CHECK,
+    PERMISSIONS.PROJECTS_VIEW,
+    PERMISSIONS.NOTIFICATIONS_VIEW,
+    PERMISSIONS.UPLOADS_CREATE,
+];
+
+const leadPermissions = [
+    ...employeePermissions,
+    PERMISSIONS.TASKS_ASSIGN,
+    PERMISSIONS.TASKS_PIN,
+    PERMISSIONS.PROJECTS_CREATE,
+    PERMISSIONS.PROJECTS_UPDATE,
+    PERMISSIONS.LEAVES_APPROVE,
+];
+
+const hrPermissions = [
+    ...employeePermissions,
+    PERMISSIONS.USERS_CREATE,
+    PERMISSIONS.USERS_UPDATE,
+    PERMISSIONS.USERS_ASSIGN_MANAGER,
+    PERMISSIONS.LEAVES_APPROVE,
+    PERMISSIONS.LEAVES_MANAGE,
+];
+
+export const ROLE_PERMISSION_PRESETS: Record<string, string[]> = {
+    'Frontend Developer': employeePermissions,
+    'Backend Developer': employeePermissions,
+    'Business Analyst': employeePermissions,
+    Tester: employeePermissions,
+    'Lead Software Engineer': leadPermissions,
+    'Lead Business Analyst': leadPermissions,
+    CEO: leadPermissions,
+    CTO: leadPermissions,
+    HR: hrPermissions,
+    'Lead HR': hrPermissions,
+    Admin: ALL_PERMISSION_KEYS,
+};
+
+export const SYSTEM_ACCESS_PROFILES = [
+    { name: 'Employee', description: 'Default self-service access.', permissions: employeePermissions },
+    { name: 'Team Lead', description: 'Employee access plus team/task controls.', permissions: leadPermissions },
+    { name: 'HR Manager', description: 'HRMS and employee-management access.', permissions: hrPermissions },
+    { name: 'Administrator', description: 'Full operational access.', permissions: ALL_PERMISSION_KEYS },
+];

@@ -1,0 +1,112 @@
+/* Calendar Custom Styles */
+
+/* General FullCalendar Theme */
+.fc-theme-standard td,
+.fc-theme-standard th {
+    border-color: hsl(var(--border));
+}
+
+.fc-col-header-cell-cushion {
+    color: hsl(var(--foreground));
+    text-decoration: none !important;
+    font-weight: 600;
+    padding: 12px 0 !important;
+}
+
+.fc-timegrid-slot-label-cushion {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.85rem;
+}
+
+/* Today Highlight - Thick top bar */
+.fc-day-today {
+    background-color: transparent !important;
+}
+
+.fc-col-header-cell.fc-day-today {
+    border-top: 4px solid hsl(var(--primary)) !important;
+    background-color: hsl(var(--primary) / 0.05) !important;
+}
+
+.fc-timegrid-col.fc-day-today {
+    background-color: hsl(var(--primary) / 0.02) !important;
+}
+
+/* ================================
+   Current Time Indicator Styling
+   ================================ */
+
+/* Make container visible for pseudo-elements */
+.fc-timegrid-now-indicator-container {
+    overflow: visible !important;
+}
+
+/* Main time indicator line - Purple and thicker */
+.fc-timegrid-now-indicator-line {
+    border-color: hsl(var(--primary)) !important;
+    border-top-width: 3px !important;
+    border-top-style: solid !important;
+    border-bottom: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    position: relative !important;
+    z-index: 100 !important;
+}
+
+/* Circle on the left edge */
+.fc-timegrid-now-indicator-line::before {
+    content: '' !important;
+    position: absolute !important;
+    left: -7px !important;
+    top: -7px !important;
+    width: 12px !important;
+    height: 12px !important;
+    background-color: hsl(var(--primary)) !important;
+    border-radius: 50% !important;
+    z-index: 101 !important;
+    display: block !important;
+}
+
+/* Hide the default arrow */
+.fc-timegrid-now-indicator-arrow {
+    display: none !important;
+}
+
+/* ================================
+   Event Styling - Past vs Future
+   ================================ */
+
+.calendar-event {
+    border: none !important;
+    border-left: 3px solid hsl(var(--primary)) !important;
+    color: hsl(var(--foreground)) !important;
+    cursor: pointer !important;
+    border-radius: 4px !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s;
+}
+
+/* Past Events - Lighter and faded */
+.past-event {
+    background-color: hsl(var(--primary) / 0.08) !important;
+    opacity: 0.6 !important;
+    border-left-color: hsl(var(--primary) / 0.4) !important;
+}
+
+/* Future/Current Events - Darker and prominent */
+.future-event {
+    background-color: hsl(var(--primary) / 0.2) !important;
+    border-left-color: hsl(var(--primary)) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.calendar-event:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 5;
+}
+
+/* Grid lines */
+.fc-timegrid-slot {
+    height: 3rem !important;
+}
